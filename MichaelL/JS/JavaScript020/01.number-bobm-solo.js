@@ -4,31 +4,6 @@ import { run } from "node-telegram-bot-api/node";
 
 const bot = new Bot(process.env.BOT_TOKEN);
 const games = new Map();
-// const fallback_number = "1357";
-
-// // async function WordGenerator() {
-// //   const response = await fetch(
-// //     "https://random-word-api.herokuapp.com/word?number=1",
-// //     {
-// //       method: "GET",
-// //       headers: {
-// //         "User-Agent": "undici-stream-example",
-// //         "Content-Type": "application/json",
-// //       },
-// //     },
-// //   );
-
-// //   if (!response.ok) {
-// //     const data = fallback_words;
-// //     console.log(data);
-// //     return data;
-// //   } else {
-// //     const data = await response.json();
-// //     const word = data[0];
-// //     console.log(data);
-// //     return word;
-// //   }
-// // }
 
 function generateSecret() {
   return Array.from({ length: 4 }, () => Math.floor(Math.random() * 10)).join(
