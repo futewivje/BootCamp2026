@@ -116,14 +116,19 @@ bot.on("message", async (ctx) => {
       });
     }
   } else if (ctx.chat.type === "group" || ctx.chat.type === "supergroup") {
-    const room = duelRooms.get(ctx.chat.id);
     const guess = ctx.message?.text;
+    if (!guess || !/^\d{4}$/.test(guess)) return;
+
+    const room = duelRooms.get(ctx.chat.id);
+    if (!room || room.state !== "PLAYING") return;
+
+    const isPlayer = room.players.some((p) => p.id === ctx.from.id);
+    if (!isPlayer) return;
+
     const guesser = room.players[room.currentTurnIndex];
     if (ctx.from.id !== guesser.id) {
       return ctx.reply("It's not your turn.");
     }
-    if (!guess || !/^\d{4}$/.test(guess))
-      return ctx.reply("Please return a 4digits number.");
 
     let target;
 
